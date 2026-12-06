@@ -8,14 +8,14 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": ".",
-        "command": "bash -n infra/lightsail/scripts/bootstrap-instance.sh && bash -n infra/lightsail/runtime/scripts/deploy-release.sh && bash -n infra/lightsail/runtime/scripts/backup-postgres.sh && bash -n infra/lightsail/runtime/scripts/restore-postgres.sh && bash -n infra/lightsail/runtime/tests/backup_test.sh && bash -n infra/lightsail/runtime/tests/restore_test.sh && bash -n infra/lightsail/runtime/tests/deploy_test.sh && bash -n infra/lightsail/runtime/tests/real_schema_test.sh && terraform -chdir=infra/bootstrap fmt -check -recursive && terraform -chdir=infra/lightsail fmt -check -recursive"
+        "command": "bash -n infra/lightsail/scripts/bootstrap-instance.sh && bash -n infra/lightsail/runtime/scripts/deploy-release.sh && bash -n infra/lightsail/runtime/scripts/backup-postgres.sh && bash -n infra/lightsail/runtime/scripts/restore-postgres.sh && bash -n infra/lightsail/runtime/scripts/archive-final-backup.sh && bash -n infra/lightsail/runtime/tests/backup_test.sh && bash -n infra/lightsail/runtime/tests/restore_test.sh && bash -n infra/lightsail/runtime/tests/deploy_test.sh && bash -n infra/lightsail/runtime/tests/real_schema_test.sh && bash -n infra/lightsail/runtime/tests/archive_final_test.sh && terraform -chdir=infra/bootstrap fmt -check -recursive && terraform -chdir=infra/lightsail fmt -check -recursive"
       }
     },
     "test": {
       "executor": "nx:run-commands",
       "options": {
         "cwd": ".",
-        "command": "bash infra/lightsail/runtime/tests/backup_test.sh && bash infra/lightsail/runtime/tests/restore_test.sh && bash infra/lightsail/runtime/tests/deploy_test.sh && bash infra/lightsail/runtime/tests/real_schema_test.sh"
+        "command": "bash infra/lightsail/runtime/tests/backup_test.sh && bash infra/lightsail/runtime/tests/restore_test.sh && bash infra/lightsail/runtime/tests/deploy_test.sh && bash infra/lightsail/runtime/tests/real_schema_test.sh && bash infra/lightsail/runtime/tests/archive_final_test.sh"
       },
       "cache": false
     }

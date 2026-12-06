@@ -128,3 +128,12 @@ pnpm nx run infra:test   # requiere Docker
   `DB_SSLMODE=verify-full` y `DB_SSLROOTCERT=/etc/cestia/rds-ca.pem`.
 - El disco y el bucket tienen `prevent_destroy`: un `terraform destroy` falla a
   propósito.
+
+## Baja y archivo de datos
+
+[`docs/runbooks/decommission-lightsail.md`](../docs/runbooks/decommission-lightsail.md)
+describe cómo congelar producción, generar con
+`infra/lightsail/runtime/scripts/archive-final-backup.sh` un archivo cifrado con
+el dump, el manifiesto y las instrucciones de restauración, probarlo y solo
+después destruir Lightsail. Los respaldos diarios de S3 no sirven como archivo
+final: caducan.
