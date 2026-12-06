@@ -275,11 +275,14 @@ aws lightsail get-instances --region us-east-1 --query 'instances[].name'
 aws lightsail get-disks --region us-east-1 --query 'disks[].name'
 aws lightsail get-static-ips --region us-east-1 --query 'staticIps[].name'
 aws lightsail get-instance-snapshots --region us-east-1 --query 'instanceSnapshots[].name'
+aws lightsail get-disk-snapshots --region us-east-1 --query 'diskSnapshots[].[name,fromDiskName]'
 aws s3 ls | grep cestia || true
 dig +short cestia.chelalo.me
 ```
 
-- Sin instancias, discos, IPs ni snapshots de Cestia.
+- Sin instancias, discos, IPs ni snapshots de Cestia. En los snapshots de disco
+  revisa `fromDiskName`: un snapshot con otro nombre puede seguir apuntando al
+  disco de Cestia y generar cargos.
 - Sin buckets de Cestia (o solo el compartido, sin las claves de Cestia).
 - `cestia.chelalo.me` deja de resolver cuando expire el TTL.
 - En GitHub, elimina los secretos `AWS_DEPLOY_ROLE_ARN` y `SSH_PRIVATE_KEY` del
