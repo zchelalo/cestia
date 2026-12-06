@@ -287,3 +287,6 @@ de la aplicación lee las variables `DB_*`.
 - El Budget avisa al 50/80/100 %. No bloquea el gasto.
 - Activa las etiquetas de costos en Billing después del primer `apply`.
 - Revisa el costo total (Lightsail + disco + S3 + transferencia), no solo la VM.
+
+Para archivar los datos y eliminar todos los recursos de Cestia, usa
+[`decommission-lightsail.md`](decommission-lightsail.md).

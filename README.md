@@ -92,3 +92,5 @@ pnpm nx run infra:test   # requiere Docker
 ```
 
 Los despliegues los ejecuta GitHub Actions al integrar en `main` mediante OIDC.
+Para archivar los datos y dar de baja producción sin perderlos, sigue
+[`docs/runbooks/decommission-lightsail.md`](docs/runbooks/decommission-lightsail.md).
